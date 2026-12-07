@@ -68,7 +68,6 @@
   <button id="music" type="button">♪ Bật nhạc</button>
 
 <script>
-  // Nền sao
   (function () {
     var sky = document.getElementById('sky');
     for (var i = 0; i < 90; i++) {
@@ -123,9 +122,9 @@
           timer = setInterval(schedule, 100);
           playing = true; btn.textContent = '♪ Tắt nhạc';
         } else {
-          clearInterval(timer); playing = false; btn.textContent = '♪ Bật nhạc';
+          clearInterval(timer); playing = false; btn.textContent = '♪ Lên nhạc';
         }
-      } catch (e) { btn.textContent = 'Trình duyệt không hỗ trợ nhạc'; }
+      } catch (e) { btn.textContent = 'tẹt tẹt'; }
     });
   })();
 </script>
