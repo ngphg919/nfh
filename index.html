@@ -1,61 +1,4 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NFH tuyệt vời</title>
-<meta name="claude:search" content="Trang chúc mừng với dòng chữ NFH tuyệt vời nhấp nháy phát sáng trên nền trời đêm đầy sao lấp lánh. Có nút bật tắt nhạc nền tự tạo bằng trình duyệt. Giống một thiệp chúc hoặc màn hình bảng hiệu neon.">
-<style>
-  :root {
-    --bg1: #0b1026;
-    --bg2: #3a1c71;
-    --bg3: #d76d77;
-    --text: #ffd23f;
-    --glow: #ff4d6d;
-    --btn-bg: rgba(255,255,255,.14);
-    --btn-text: #fff;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) { --bg1: #0b1026; --bg2: #3a1c71; --bg3: #d76d77; }
-  }
-  :root[data-theme="dark"] { --bg1: #0b1026; --bg2: #3a1c71; --bg3: #d76d77; }
-  :root { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
-  html, body { height: 100%; margin: 0; overflow: hidden; }
-  body {
-    display: flex; align-items: center; justify-content: center;
-    background: linear-gradient(160deg, var(--bg1), var(--bg2) 55%, var(--bg3));
-    background-size: 200% 200%;
-    animation: drift 14s ease-in-out infinite;
-    font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
-  }
-  @keyframes drift { 0%,100% { background-position: 0% 0%; } 50% { background-position: 100% 100%; } }
-  #sky { position: fixed; inset: 0; pointer-events: none; }
-  .star {
-    position: absolute; border-radius: 50%; background: #fff;
-    animation: twinkle var(--d, 3s) ease-in-out infinite; animation-delay: var(--l, 0s);
-  }
-  @keyframes twinkle { 0%,100% { opacity: .15; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.2); } }
-  .moon {
-    position: fixed; top: 8%; right: 8%; width: clamp(60px, 14vw, 120px); aspect-ratio: 1;
-    border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fffbe6, #f5d98a 70%);
-    box-shadow: 0 0 40px 10px rgba(255, 230, 150, .35);
-  }
-  h1 {
-    position: relative; margin: 0; padding: 0 16px; text-align: center;
-    font-size: clamp(2.5rem, 12vw, 7rem); font-weight: 800;
-    color: var(--text);
-    text-shadow: 0 0 12px var(--glow), 0 0 32px var(--glow);
-    animation: blink 1.2s ease-in-out infinite;
-  }
-  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .1; } }
-  #music {
-    position: fixed; left: 50%; transform: translateX(-50%);
-    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
-    padding: 12px 22px; border: 1px solid rgba(255,255,255,.4); border-radius: 999px;
-    background: var(--btn-bg); color: var(--btn-text); font-size: 1rem; cursor: pointer;
-    backdrop-filter: blur(6px);
-  }
-  #music:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+#music:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) {
     body { animation: none; }
     .star { animation: none; opacity: .7; }
@@ -116,7 +59,7 @@
           timer = setInterval(schedule, 100);
           playing = true; btn.textContent = '♪ Tắt nhạc';
         } else {
-          clearInterval(timer); playing = false; btn.textContent = '♪ Bật nhạc';
+          clearInterval(timer); playing = false; btn.textContent = '♪ Lên nhạc';
         }
       } catch (e) { btn.textContent = 'Trình duyệt không hỗ trợ nhạc'; }
     });
