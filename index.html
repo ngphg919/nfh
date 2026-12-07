@@ -7,18 +7,18 @@
 <meta name="claude:search" content="Trang chúc mừng với dòng chữ NFH tuyệt vời nhấp nháy phát sáng trên nền trời đêm đầy sao lấp lánh. Có nút bật tắt nhạc nền tự tạo bằng trình duyệt. Giống một thiệp chúc hoặc màn hình bảng hiệu neon.">
 <style>
   :root {
-    --bg1: #2a1a12;
-    --bg2: #6b4a2f;
-    --bg3: #b88a52;
-    --text: #f4e2b8;
-    --glow: #c0502f;
+    --bg1: #0f2a35;
+    --bg2: #2f5d6b;
+    --bg3: #7fa6ad;
+    --text: #f2ead3;
+    --glow: #5fb0c4;
     --btn-bg: rgba(255,255,255,.14);
     --btn-text: #fff;
   }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) { --bg1: #2a1a12; --bg2: #6b4a2f; --bg3: #b88a52; }
+    :root:not([data-theme="light"]) { --bg1: #0f2a35; --bg2: #2f5d6b; --bg3: #7fa6ad; }
   }
-  :root[data-theme="dark"] { --bg1: #2a1a12; --bg2: #6b4a2f; --bg3: #b88a52; }
+  :root[data-theme="dark"] { --bg1: #0f2a35; --bg2: #2f5d6b; --bg3: #7fa6ad; }
   :root { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
   html, body { height: 100%; margin: 0; overflow: hidden; }
   body {
@@ -32,18 +32,13 @@
   #sky { position: fixed; inset: 0; pointer-events: none; }
   body::after {
     content: ""; position: fixed; inset: 0; pointer-events: none;
-    background: radial-gradient(ellipse at center, transparent 45%, rgba(20, 10, 4, .7) 100%);
+    background: radial-gradient(ellipse at center, transparent 45%, rgba(6, 18, 24, .7) 100%);
   }
   .star {
     position: absolute; border-radius: 50%; background: #f6e6c4;
     animation: twinkle var(--d, 3s) ease-in-out infinite; animation-delay: var(--l, 0s);
   }
   @keyframes twinkle { 0%,100% { opacity: .15; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.2); } }
-  .moon {
-    position: fixed; top: 8%; right: 8%; width: clamp(60px, 14vw, 120px); aspect-ratio: 1;
-    border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f8ecd0, #d3aa6a 70%);
-    box-shadow: 0 0 40px 10px rgba(211, 170, 106, .3);
-  }
   h1 {
     position: relative; margin: 0; padding: 0 16px; text-align: center;
     font-size: clamp(2.5rem, 12vw, 7rem); font-weight: 800;
@@ -69,7 +64,6 @@
 </head>
 <body>
   <div id="sky" aria-hidden="true"></div>
-  <div class="moon" aria-hidden="true"></div>
   <h1>NFH tuyệt vời</h1>
   <button id="music" type="button">♪ Bật nhạc</button>
 
