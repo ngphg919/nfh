@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NFH tuyệt vời</title>
+<meta name="claude:search" content="Trang chúc mừng với dòng chữ NFH tuyệt vời nhấp nháy phát sáng trên nền trời đêm đầy sao lấp lánh. Có nút bật tắt nhạc nền tự tạo bằng trình duyệt. Giống một thiệp chúc hoặc màn hình bảng hiệu neon.">
+<style>
+  :root {
+    --bg1: #0b1026;
+    --bg2: #3a1c71;
+    --bg3: #d76d77;
+    --text: #ffd23f;
+    --glow: #ff4d6d;
+    --btn-bg: rgba(255,255,255,.14);
+    --btn-text: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg1: #0b1026; --bg2: #3a1c71; --bg3: #d76d77; }
+  }
+  :root[data-theme="dark"] { --bg1: #0b1026; --bg2: #3a1c71; --bg3: #d76d77; }
+  :root { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html, body { height: 100%; margin: 0; overflow: hidden; }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(160deg, var(--bg1), var(--bg2) 55%, var(--bg3));
+    background-size: 200% 200%;
+    animation: drift 14s ease-in-out infinite;
+    font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  }
+  @keyframes drift { 0%,100% { background-position: 0% 0%; } 50% { background-position: 100% 100%; } }
+  #sky { position: fixed; inset: 0; pointer-events: none; }
+  .star {
+    position: absolute; border-radius: 50%; background: #fff;
+    animation: twinkle var(--d, 3s) ease-in-out infinite; animation-delay: var(--l, 0s);
+  }
+  @keyframes twinkle { 0%,100% { opacity: .15; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.2); } }
+  .moon {
+    position: fixed; top: 8%; right: 8%; width: clamp(60px, 14vw, 120px); aspect-ratio: 1;
+    border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fffbe6, #f5d98a 70%);
+    box-shadow: 0 0 40px 10px rgba(255, 230, 150, .35);
+  }
+  h1 {
+    position: relative; margin: 0; padding: 0 16px; text-align: center;
+    font-size: clamp(2.5rem, 12vw, 7rem); font-weight: 800;
+    color: var(--text);
+    text-shadow: 0 0 12px var(--glow), 0 0 32px var(--glow);
+    animation: blink 1.2s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .1; } }
+  #music {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    padding: 12px 22px; border: 1px solid rgba(255,255,255,.4); border-radius: 999px;
+    background: var(--btn-bg); color: var(--btn-text); font-size: 1rem; cursor: pointer;
+    backdrop-filter: blur(6px);
+  }
+  #music:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    body { animation: none; }
+    .star { animation: none; opacity: .7; }
+    h1 { animation-duration: 3s; }
+  }
+</style>
+</head>
+<body>
+  <div id="sky" aria-hidden="true"></div>
+  <div class="moon" aria-hidden="true"></div>
+  <h1>NFH tuyệt vời</h1>
+  <button id="music" type="button">♪ Bật nhạc</button>
+
+<script>
+  // Nền sao
+  (function () {
+    var sky = document.getElementById('sky');
+    for (var i = 0; i < 90; i++) {
+      var s = document.createElement('div');
+      var size = Math.random() * 2.5 + 1;
+      s.className = 'star';
+      s.style.cssText = 'left:' + Math.random() * 100 + '%;top:' + Math.random() * 100 + '%;width:' + size + 'px;height:' + size + 'px;--d:' + (2 + Math.random() * 3) + 's;--l:' + (Math.random() * 3) + 's';
+      sky.appendChild(s);
+    }
+  })();
+
+  // Nhạc nền tạo bằng Web Audio (không cần file mp3)
+  (function () {
+    var btn = document.getElementById('music');
+    var ctx = null, timer = null, step = 0, nextTime = 0, playing = false;
+    var scale = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33]; // C D E G A C D
+    var melody = [0, 2, 4, 2, 5, 4, 2, 3, 1, 3, 4, 3, 6, 5, 4, 2];
+    var bass = [130.81, 130.81, 110.0, 110.0, 146.83, 146.83, 98.0, 98.0];
+    var beat = 0.32;
+
+    function tone(freq, t, dur, type, vol) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t); o.stop(t + dur + 0.05);
+    }
+    function schedule() {
+      while (nextTime < ctx.currentTime + 0.4) {
+        tone(scale[melody[step % melody.length]], nextTime, beat * 1.6, 'triangle', 0.18);
+        if (step % 2 === 0) tone(bass[(step / 2 | 0) % bass.length], nextTime, beat * 3.5, 'sine', 0.14);
+        nextTime += beat; step++;
+      }
+    }
+    btn.addEventListener('click', function () {
+      try {
+        if (!playing) {
+          ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+          ctx.resume();
+          nextTime = ctx.currentTime + 0.05;
+          timer = setInterval(schedule, 100);
+          playing = true; btn.textContent = '♪ Tắt nhạc';
+        } else {
+          clearInterval(timer); playing = false; btn.textContent = '♪ Bật nhạc';
+        }
+      } catch (e) { btn.textContent = 'Trình duyệt không hỗ trợ nhạc'; }
+    });
+  })();
+</script>
+</body>
+</html>
